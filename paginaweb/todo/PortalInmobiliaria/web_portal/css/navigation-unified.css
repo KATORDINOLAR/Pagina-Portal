@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* Estilos unificados para la barra de navegación */
+.unified-navbar {
+  background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248,249,250,0.95) 100%);
+  backdrop-filter: blur(10px);
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.unified-navbar:hover {
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+.unified-navbar .nav-left {
+  display: flex;
+  align-items: center;
+}
+
+.unified-navbar .logo {
+  height: 80px !important;
+  transition: transform 0.3s ease;
+}
+
+.unified-navbar .logo:hover {
+  transform: scale(1.05);
+}
+
+.unified-navbar .nav-links {
+  display: flex;
+  margin-left: 20px;
+  gap: 8px;
+}
+
+.unified-navbar .nav-links a {
+  color: #064169;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  font-size: 1.1em;
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+}
+
+.unified-navbar .nav-links a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,215,0,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.unified-navbar .nav-links a:hover::before {
+  left: 100%;
+}
+
+.unified-navbar .nav-links a:hover {
+  color: #FFD700;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.unified-navbar .nav-links a.nav-active {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  color: #064169;
+  font-weight: 700;
+  box-shadow: 0 5px 15px rgba(255,215,0,0.3);
+}
+
+.unified-navbar .nav-links a.nav-inactive {
+  color: #064169;
+}
+
+.unified-navbar .whatsapp-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  border-radius: 30px;
+  color: white;
+  font-weight: 700;
+  font-size: 1.1em;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(37,211,102,0.3);
+  border: 2px solid #25D366;
+}
+
+.unified-navbar .whatsapp-link:hover {
+  background: linear-gradient(135deg, #128C7E 0%, #FFD700 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(37,211,102,0.4);
+}
+
+.unified-navbar .whatsapp-link svg {
+  transition: transform 0.3s ease;
+}
+
+.unified-navbar .whatsapp-link:hover svg {
+  transform: scale(1.1);
+}
+
+/* Mobile menu */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.menu-toggle span {
+  width: 25px;
+  height: 3px;
+  background: #064169;
+  transition: 0.3s;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .unified-navbar {
+    height: auto;
+    padding: 15px 20px;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .unified-navbar .nav-left {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .unified-navbar .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    margin-left: 0;
+    gap: 10px;
+    margin-top: 15px;
+  }
+
+  .unified-navbar .nav-links.active {
+    display: flex;
+  }
+
+  .unified-navbar .nav-links a {
+    text-align: center;
+    padding: 15px;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .menu-toggle.active span:nth-child(1) {
+    transform: rotate(-45deg) translate(-5px, 6px);
+  }
+
+  .menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle.active span:nth-child(3) {
+    transform: rotate(45deg) translate(-5px, -6px);
+  }
+}

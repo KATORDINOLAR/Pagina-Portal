@@ -1,0 +1,257 @@
+/* Estilos para la página de Propiedades */
+
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #EBEFF5 0%,#EBEFF5 100%);
+  color: #064169;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar {
+  background-color: #064169;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 2rem;
+  color: white;
+  box-shadow: 0 2px 8px rgba(6,65,105,0.08);
+  border-bottom: 3px solid #FFE81B;
+}
+
+.navbar .logo img {
+  height: 50px;
+}
+
+.navbar .nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar .nav-links li a {
+  color: white;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  background-color: white;
+  color: #064169;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.navbar .nav-links li a.active,
+.navbar .nav-links li a:hover {
+  background-color: #FFE81B;
+  color: #064169;
+}
+
+.navbar .contact a {
+  color: #FFE81B;
+  font-weight: bold;
+  text-decoration: none;
+  border: 2px solid #FFE81B;
+  padding: 0.3rem 0.8rem;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.navbar .contact a:hover {
+  background-color: #FFE81B;
+  color: #064169;
+}
+
+main {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.property-search {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  margin-bottom: 2rem;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.property-search h2 {
+  font-family: 'Poppins', sans-serif;
+  margin-bottom: 1rem;
+  color: #064169;
+}
+
+.search-form {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.search-form input[type="text"],
+.search-form select {
+  padding: 0.5rem;
+  border: 1.5px solid #e0e7ef;
+  box-shadow: 0 1px 4px rgba(6,65,105,0.06);
+  background: #fafdff;
+  transition: border 0.2s;
+  border-radius: 5px;
+  min-width: 180px;
+  font-size: 1rem;
+}
+
+.search-form input[type="text"]:focus,
+.search-form select:focus {
+  border: 1.5px solid #FFE81B;
+  outline: none;
+}
+
+.search-form button {
+  background-color: #064169;
+  color: #FFE81B;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-weight: bold;
+  letter-spacing: 1px;
+  box-shadow: 0 2px 8px rgba(6,65,105,0.10);
+}
+
+.search-form button:hover {
+  background-color: #05304a;
+  color: #FFE81B;
+  background: #064169;
+  border: 1.5px solid #FFE81B;
+}
+
+.property-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  justify-content: center;
+}
+
+.property-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(6,65,105,0.08);
+  width: 280px;
+  padding: 1rem;
+  box-sizing: border-box;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 1.5px solid #e0e7ef;
+  background: linear-gradient(120deg, #fff 80%, #eaf6ff 100%);
+}
+
+.property-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 8px 24px rgba(6,65,105,0.18);
+  border-color: #FFE81B;
+}
+
+.property-card img {
+  width: 220px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 16px rgba(6,65,105,0.10);
+  border: 2px solid #FFE81B;
+}
+
+.property-card h3 {
+  color: #064169;
+  margin: 0 0 0.5rem 0;
+  font-size: 1.25rem;
+  letter-spacing: 0.5px;
+}
+
+.property-card p {
+  margin: 0 0 0.5rem 0;
+  color: #333;
+}
+
+.property-card .price {
+  font-weight: bold;
+  color: #ffb800;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 2px #fffbe6;
+  margin-top: auto;
+}
+
+@media (max-width: 900px) {
+  .property-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .property-cards {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .property-card {
+    width: 98%;
+    padding: 0.5rem;
+  }
+
+  .property-card img {
+    width: 100%;
+    height: 140px;
+  }
+
+  .search-form {
+    flex-direction: column;
+  }
+
+  .search-form input[type="text"],
+  .search-form select,
+  .search-form button {
+    width: 100%;
+    min-width: unset;
+  }
+}
+
+/* New styles for Contactanos button next to price */
+.price-contact-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.contact-button {
+  background-color: #FFE81B;
+  color: #064169;
+  padding: 6px 12px;
+  border-radius: 5px;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 1rem;
+  box-shadow: 0 2px 8px rgba(6,65,105,0.10);
+  transition: background-color 0.3s ease;
+}
+
+.contact-button:hover {
+  background-color: #064169;
+  color: #FFE81B;
+  border: 1.5px solid #FFE81B;
+  cursor: pointer;
+}

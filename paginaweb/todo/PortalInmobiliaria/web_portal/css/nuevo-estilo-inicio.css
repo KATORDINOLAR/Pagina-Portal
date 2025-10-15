@@ -1,0 +1,91 @@
+/* Nuevo archivo CSS para estilos personalizados al inicio */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+  margin: 0;
+  padding: 0;
+}
+
+/* Ejemplo de estilo para la barra de navegación */
+nav {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Estilos para la sección de barras informativas */
+.info-bars {
+  max-width: 1100px; /* Increase max-width further */
+  margin: 40px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.info-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 15px;
+  padding: 15px 30px;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.info-bar .info-text {
+  max-width: 50%;
+}
+
+.info-bar .info-text .label {
+  background-color: #003366;
+  padding: 5px 15px;
+  border-radius: 5px 5px 0 5px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.info-bar .info-text h2 {
+  font-size: 2rem;
+  margin: 0 0 10px 0;
+  font-weight: bold;
+}
+
+.info-bar .info-text p {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.info-bar .info-image img {
+  max-width: 300px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.top-bar {
+  background-color: #002147;
+}
+
+.middle-bar {
+  background-color: #ffdb00;
+  color: #003366;
+}
+
+.bottom-bar {
+  background-color: #002147;
+  position: relative;
+}
+
+.bottom-bar .info-image {
+  position: relative;
+}
+
+.bottom-bar .yellow-dot {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 15px;
+  height: 15px;
+  background-color: #ffdb00;
+  border-radius: 50%;
+  box-shadow: 0 0 5px #ffdb00;
+}

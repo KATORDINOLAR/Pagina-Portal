@@ -1,0 +1,157 @@
+/* Estilos para el segundo formulario del Programa de Referidos */
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f9fafb;
+  margin: 0;
+  padding: 0;
+  color: #333;
+  zoom: 90%;
+}
+
+.referidos-container {
+  max-width: 900px;
+  margin: 60px auto;
+  background: c1bd559e;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.nav-link {
+  background-color: white;
+  color: black;
+  padding: 10px 16px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1em;
+  transition: background-color 0.3s ease;
+}
+
+.nav-link:hover {
+  background-color: #f7941d;
+  color: white;
+}
+
+.nav-link.active {
+  background-color: #f7941d;
+  color: white;
+}
+
+.referidos-form h2 {
+  font-weight: 700;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  color: #333;
+  text-align: center;
+}
+
+.step-indicator {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.step {
+  width: 30px;
+  height: 30px;
+  background-color: #ddd;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #999;
+  font-size: 1rem;
+}
+
+.step.completed {
+  background-color: #ffc107;
+  color: white;
+}
+
+.step.active {
+  background-color: #ffc107;
+  color: white;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"] {
+  width: 95%;
+  padding: 12px 15px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="tel"]:focus,
+input[type="email"]:focus {
+  border-color: #ffc107;
+}
+
+.btn-continue {
+  background-color: #ffc107;
+  color: #333;
+  font-weight: 700;
+  font-size: 1.2rem;
+  padding: 15px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(255,193,7,0.6);
+  transition: background-color 0.3s ease;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.btn-continue:hover {
+  background-color: #e6ac00;
+}
+
+.btn-back {
+  background-color: #ccc;
+  color: #333;
+  font-weight: 700;
+  font-size: 1.6rem;
+  padding: 20px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(200,200,200,0.6);
+  transition: background-color 0.3s ease;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.btn-back:hover {
+  background-color: #b3b3b3;
+}
+
+/* Mejoras para centrar el formulario en referidos3.html */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

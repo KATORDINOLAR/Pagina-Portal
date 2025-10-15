@@ -1,0 +1,196 @@
+/* Improved CSS for "Refiere y Gana" page */
+
+:root {
+  --primary-color: #2c3e50;
+  --secondary-color: #4a90e2;
+  --accent-color: #357ABD;
+  --background-gradient: linear-gradient(135deg, #EBEFF5 0%, #ffffff 100%);
+  --card-bg: #ffffff;
+  --text-primary: #2c3e50;
+  --text-secondary: #6b7a8f;
+  --shadow: 0 10px 30px rgba(0,0,0,0.1);
+  --button-hover: #1e2a3a;
+}
+
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--background-gradient);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+  flex: 1;
+}
+
+/* Navigation */
+/*
+.unified-navbar {
+  background-color: var(--primary-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 30px;
+  box-shadow: var(--shadow);
+}
+
+.unified-navbar .logo {
+  height: 120px;
+  transition: transform 0.3s ease;
+}
+.unified-navbar .logo:hover {
+  transform: scale(1.05);
+}
+
+.nav-links a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: color 0.3s ease;
+}
+.nav-links a:hover,
+.nav-links a.nav-active {
+  color: var(--secondary-color);
+}
+*/
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--card-bg);
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  margin-bottom: 40px;
+}
+
+.hero h2 {
+  font-size: 2.8rem;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  max-width: 700px;
+  margin: 0 auto 30px;
+}
+
+.hero-image {
+  max-width: 80%;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  margin-bottom: 30px;
+}
+
+/* Button */
+.btn-comienza {
+  display: inline-block;
+  background: var(--secondary-color);
+  color: white;
+  padding: 15px 40px;
+  border-radius: 30px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+.btn-comienza:hover {
+  background: var(--accent-color);
+  transform: translateY(-3px);
+}
+
+/* Benefits Section */
+.benefits {
+  background: var(--card-bg);
+  border-radius: 15px;
+  padding: 40px 30px;
+  box-shadow: var(--shadow);
+  margin-bottom: 40px;
+}
+
+.benefits h3 {
+  text-align: center;
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  margin-bottom: 40px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.benefit-item {
+  background: var(--background-gradient);
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #d1d9e6;
+}
+
+.benefit-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.benefit-item img {
+  width: 90px;
+  height: 90px;
+  margin-bottom: 20px;
+}
+
+.benefit-item h4 {
+  font-size: 1.6rem;
+  margin-bottom: 15px;
+  color: var(--secondary-color);
+}
+
+.benefit-item p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero h2 {
+    font-size: 2rem;
+  }
+  .hero p {
+    font-size: 1rem;
+  }
+  .btn-comienza {
+    padding: 12px 30px;
+    font-size: 1rem;
+  }
+  .benefits {
+    padding: 20px 15px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .benefit-item {
+    margin: 0 auto;
+    max-width: 400px;
+  }
+}

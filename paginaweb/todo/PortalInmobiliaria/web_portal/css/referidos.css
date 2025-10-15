@@ -1,0 +1,194 @@
+/* Estilos para la página Programa de Referidos */
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f9fafb;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+.referidos-container {
+  display: flex;
+  max-width: 960px;
+  margin: 40px auto;
+  background: #c1bd559e;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+  overflow: hidden;
+  gap: 40px;
+  padding: 40px;
+  flex-wrap: wrap;
+}
+
+.referidos-info {
+  flex: 1 1 400px;
+}
+
+.referidos-info h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 30px;
+  color: black;
+}
+
+.referidos-info ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.referidos-info li {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 25px;
+  align-items: flex-start;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: white;
+  font-weight: bold;
+}
+
+.book-icon::before {
+  content: "📖";
+}
+
+.house-icon::before {
+  content: "🏠";
+}
+
+.hand-icon::before {
+  content: "👏";
+}
+
+.referidos-info strong {
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.referidos-info p {
+  margin: 0;
+  font-size: 1rem;
+  color: black;
+}
+
+.referidos-form {
+  flex: 1 1 400px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  padding: 30px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.referidos-form h2 {
+  font-weight: 700;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  color: #333;
+  text-align: center;
+}
+
+.step-indicator {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.step {
+  width: 30px;
+  height: 30px;
+  background-color: #ddd;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #999;
+  font-size: 1rem;
+}
+
+.step.active {
+  background-color: #ffc107;
+  color: white;
+}
+
+.form-group {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+select, input[type="text"] {
+  flex: 1;
+  padding: 10px 15px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+select:focus, input[type="text"]:focus {
+  border-color: #ffc107;
+}
+
+.btn-continue {
+  background-color: #ffc107;
+  color: #333;
+  font-weight: 700;
+  font-size: 1.2rem;
+  padding: 15px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(255,193,7,0.6);
+  transition: background-color 0.3s ease;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.btn-continue:hover {
+  background-color: #e6ac00;
+}
+
+.terms-link {
+  text-align: center;
+  display: block;
+  font-size: 0.9rem;
+  color: #007bff;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .referidos-container {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .referidos-info, .referidos-form {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .form-group {
+    flex-direction: column;
+  }
+}

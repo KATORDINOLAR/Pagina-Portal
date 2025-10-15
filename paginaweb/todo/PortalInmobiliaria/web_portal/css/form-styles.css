@@ -1,0 +1,68 @@
+/* Form Styles */
+.form-background {
+    background-color: #1492DB;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.form-background h3 {
+    color: #003366;
+    margin-bottom: 20px;
+}
+
+.form-background label {
+    font-weight: bold;
+    margin-top: 10px;
+    display: block;
+}
+
+.form-background input[type="text"],
+.form-background input[type="email"],
+.form-background input[type="tel"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.form-background .submit-btn {
+    background-color: #f7941d;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.form-background .submit-btn:hover {
+    background-color: #e68a00;
+}
+
+/* Estilos para el mensaje de confirmación */
+.success-message {
+    background-color: #4CAF50;
+    color: white;
+    padding: 15px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+    margin-top: 20px;
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hidden {
+    display: none;
+}

@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Propiedades - Portal Inmobiliario</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/propiedades.css" />
+  <link rel="stylesheet" href="../css/navigation-unified.css" />
+</head>
+<body>
+<nav class="unified-navbar">
+    <div class="nav-left">
+        <img src="../imagenes/logo portal[1]..jpg" alt="Logo" class="logo" style="height: 150px;" />
+        <div class="nav-links">
+            <a href="inicio.html" class="nav-inactive">Inicio</a>
+            <a href="nosotros.html" class="nav-inactive">Nosotros</a>
+            <a href="testimonios.html" class="nav-inactive">Testimonios</a>
+            <a href="propiedades.html" class="nav-inactive">Propiedades</a>
+            <a href="asesores.html" class="nav-inactive">Asesores</a>
+            <a href="refiere-updated.html" class="nav-inactive">Refiere y gana</a>
+        </div>
+    </div>
+     <a href="https://wa.me/51912862856" target="_blank" class="whatsapp-link">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#ffffff" viewBox="0 0 24 24">
+        <path d="M20.52 3.48A11.91 11.91 0 0012 0C5.37 0 0 5.37 0 12a11.91 11.91 0 001.64 6.01L0 24l6.12-1.6A11.91 11.91 0 0012 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.21-3.48-8.52zM12 21.5a9.5 9.5 0 01-4.84-1.4l-.35-.21-3.63.95.97-3.54-.23-.36A9.5 9.5 0 1121.5 12c0 5.24-4.26 9.5-9.5 9.5zm5.2-7.3c-.28-.14-1.65-.81-1.9-.9-.25-.1-.43-.14-.62.14-.19.28-.74.9-.9 1.08-.16.19-.32.21-.6.07-.28-.14-1.18-.44-2.25-1.39-.83-.74-1.39-1.65-1.55-1.93-.16-.28-.02-.43.12-.57.12-.12.28-.32.42-.48.14-.16.19-.28.28-.47.09-.19.05-.35-.02-.49-.07-.14-.62-1.5-.85-2.05-.22-.54-.44-.47-.62-.48-.16 0-.35 0-.54 0-.19 0-.49.07-.75.35-.26.28-1 1-1 2.44 0 1.44 1.03 2.83 1.17 3.03.14.19 2.02 3.08 4.9 4.32.68.29 1.21.46 1.62.59.68.22 1.3.19 1.79.12.55-.08 1.65-.67 1.88-1.32.23-.65.23-1.2.16-1.32-.07-.12-.25-.19-.53-.33z"/>
+      </svg>
+      ‪+51 912 862 856‬
+    </a>
+</nav>
+
+  <main>
+    <section class="property-search">
+      <h2>Encuentra tu propiedad ideal</h2>
+      <form class="search-form">
+        <input type="text" placeholder="Buscar por ubicación, barrio..." />
+        <select>
+          <option value="" disabled selected>Tipo de propiedad</option>
+          <option value="casa">Casa</option>
+          <option value="departamento">Departamento</option>
+          <option value="lote">Lote</option>
+        </select>
+        <select>
+          <option value="" disabled selected>Rango de precio</option>
+          <option value="0-50000">Hasta $50,000</option>
+          <option value="50001-100000">$50,001 - $100,000</option>
+          <option value="100001-200000">$100,001 - $200,000</option>
+          <option value="200001+">Más de $200,000</option>
+        </select>
+        <button type="submit">Buscar</button>
+      </form>
+    </section>
+
+    <section class="property-cards">
+      <article class="property-card" data-location="bosque" data-type="casa" data-price="250000">
+        <img src="../imagenes/cC" alt="Casa en Bosque" />
+        <h3>Casa en Castilla -Urb.miraflores </h3>
+        <p>Cerca al Mall Plaza y a minutos de la UNP y al Colegio de Medicos</p>
+        <div class="price-contact-container">
+          <p class="price">$250,000</p>
+          <a href="asesores.html" class="contact-button">Contactanos</a>
+        </div>
+      </article>
+
+      <article class="property-card" data-location="arbol" data-type="lote" data-price="80000">
+        <img src="../imagenes/lote-cerca-arbol.jpg" alt="Lote cerca al árbol" />
+        <h3>Lote cerca al árbol</h3>
+        <p>Terreno ideal para construir tu hogar.</p>
+        <div class="price-contact-container">
+          <p class="price">$80,000</p>
+          <a href="asesores.html" class="contact-button">Contactanos</a>
+        </div>
+      </article>
+
+      <article class="property-card" data-location="centro" data-type="departamento" data-price="150000">
+        <img src="../imagenes/departamento-centro.jpg" alt="Departamento en el centro" />
+        <h3>Departamento en el centro</h3>
+        <p>Ubicación céntrica con todos los servicios.</p>
+        <div class="price-contact-container">
+          <p class="price">$150,000</p>
+          <a href="asesores.html" class="contact-button">Contactanos</a>
+        </div>
+      </article>
+
+      <article class="property-card" data-location="playa" data-type="casa" data-price="300000">
+        <img src="../imagenes/casa-en-playa.jpg" alt="Casa en la playa" />
+        <h3>Casa en la playa</h3>
+        <p>Hermosa casa con vista al mar.</p>
+        <div class="price-contact-container">
+          <p class="price">$300,000</p>
+          <a href="asesores.html" class="contact-button">Contactanos</a>
+        </div>
+      </article>
+
+      <article class="property-card" data-location="montaña" data-type="casa" data-price="200000">
+        <img src="../imagenes/casa-en-montana.jpg" alt="Casa en la montaña" />
+        <h3>Casa en la montaña</h3>
+        <p>Casa acogedora en zona montañosa.</p>
+        <div class="price-contact-container">
+          <p class="price">$200,000</p>
+          <a href="asesores.html" class="contact-button">Contactanos</a>
+        </div>
+      </article>
+
+      <article class="property-card" data-location="ciudad" data-type="departamento" data-price="180000">
+        <img src="../imagenes/departamento-ciudad.jpg" alt="Departamento en la ciudad" />
+        <h3>Departamento en la ciudad</h3>
+        <p>Departamento moderno en el centro.</p>
+        <div class="price-contact-container">
+          <p class="price">$180,000</p>
+          <a href="asesores.html" class="contact-button">Contactanos</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="../js/propiedades.js"></script>
+  <script src="../js/footer.js"></script>
+  <script src="../js/navigation-active.js"></script>
+
+<iframe src="../chatbot.html" style="position: fixed; bottom: 0; right: 0; width: 400px; height: 500px; border: none; z-index: 1050;" title="Chatbot"></iframe>
+</body>
+</html>

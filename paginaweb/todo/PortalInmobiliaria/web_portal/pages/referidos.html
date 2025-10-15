@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programa de Referidos - Portal Inmobiliario</title>
+<link rel="stylesheet" href="../css/refiere-updated.css">
+<link rel="stylesheet" href="../css/referidos.css">
+<link rel="stylesheet" href="../css/referidos2.css">
+<link rel="stylesheet" href="../css/referidos3.css">
+<link rel="stylesheet" href="../css/navigation-unified.css">
+<style>
+  /* Estilos generales de pasos */
+  .step { display: inline-block; margin-right: 5px; padding: 5px 10px; border-radius: 50%; background-color: #ccc; color: #fff; }
+  .step.active { background-color: orange; }
+  .step.completed { background-color: green; }
+
+  .step-indicator { margin-bottom: 15px; }
+  .step-content { display: none; }
+  .step-content.active { display: block; }
+
+  /* Último paso sin números */
+  .no-step-numbers .step-indicator { display: none; }
+
+  .btn-back { margin-left: 10px; }
+
+  /* Mensaje de confirmación */
+  #messageContainer {
+    margin-top: 20px;
+    padding: 15px;
+    background: #e6ffe6;
+    border: 1px solid #00cc66;
+    border-radius: 8px;
+    color: #006633;
+    font-weight: bold;
+    display: none;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<!-- Portada Principal -->
+<main class="container" id="portadaPrincipal">
+  <section class="hero">
+    <h2>Bienvenido a nuestro Programa de Referidos</h2>
+    <p>Comparte tu enlace único con amigos y familiares. Cada referido que se registre te dará puntos para canjear por premios increíbles.</p>
+    <img src="../imagenes/portada.jpg" alt="Portada Programa de Referidos" class="hero-image" />
+    <button class="btn-comienza" onclick="startForm()">Comienza ahora</button>
+  </section>
+</main>
+
+<!-- Formulario Multi-Step -->
+<main class="referidos-container" id="formularioSteps" style="display:none;">
+  <form id="multiStepForm" class="referidos-form" action="referidos.php" method="POST">
+
+    <!-- Paso 1 -->
+    <div class="step-content" data-step="1">
+      <h2>Ingresa tus datos</h2>
+      <div class="step-indicator">
+        <span class="step active">1</span>
+        <span class="step">2</span>
+        <span class="step">3</span>
+      </div>
+      <select id="tipoDocumento" name="tipoDocumento" required>
+        <option value="">Selecciona tipo de documento</option>
+        <option value="DNI">DNI</option>
+        <option value="Pasaporte">Pasaporte</option>
+      </select>
+      <input type="text" id="numeroDocumento" name="numeroDocumento" placeholder="Nro. de documento*" required />
+      <input type="text" id="nombreCliente" name="nombreCliente" placeholder="Nombre completo*" required />
+      <button type="button" class="btn-continue" onclick="nextStep()">Continuar</button>
+    </div>
+
+    <!-- Paso 2 -->
+    <div class="step-content" data-step="2">
+      <h2>Datos del referido</h2>
+      <div class="step-indicator">
+        <span class="step completed">1</span>
+        <span class="step active">2</span>
+        <span class="step">3</span>
+      </div>
+      <input type="text" id="dniReferido" name="dniReferido" placeholder="DNI del referido*" required />
+      <input type="text" id="nombresReferido" name="nombresReferido" placeholder="Nombres y Apellidos*" required />
+      <input type="tel" id="telefonoReferido" name="telefonoReferido" placeholder="Teléfono*" required />
+      <input type="email" id="emailReferido" name="emailReferido" placeholder="Correo electrónico*" required />
+      <button type="button" class="btn-continue" onclick="nextStep()">Continuar</button>
+      <button type="button" class="btn-back" onclick="prevStep()">Atrás</button>
+    </div>
+
+    <!-- Paso 3 -->
+    <div class="step-content no-step-numbers" data-step="3">
+      <h2>Interés del proyecto</h2>
+      <textarea id="interesProyecto" name="interesProyecto" placeholder="Describe el interés del proyecto..." rows="4"></textarea>
+      <div id="buttonsContainer">
+        <button type="submit" class="btn-continue" id="btnFinalizar" disabled>Finalizar</button>
+        <button type="button" class="btn-back" onclick="prevStep()">Atrás</button>
+      </div>
+      <div id="messageContainer"></div>
+    </div>
+
+  </form>
+</main>
+
+<script>
+let currentStep = 0;
+
+function startForm() {
+  document.getElementById('portadaPrincipal').style.display = 'none';
+  document.getElementById('formularioSteps').style.display = 'block';
+  currentStep = 0;
+  showStep(currentStep);
+}
+
+function showStep(step) {
+  const steps = document.querySelectorAll('.step-content');
+  steps.forEach((s, i) => s.classList.toggle('active', i === step));
+
+  // Habilitar botón Finalizar en el último paso
+  const interes = document.getElementById('interesProyecto');
+  if(interes){
+    document.getElementById('btnFinalizar').disabled = interes.value.trim() === '';
+    interes.addEventListener('input', ()=>{
+      document.getElementById('btnFinalizar').disabled = interes.value.trim() === '';
+    });
+  }
+}
+
+function nextStep() {
+  const steps = document.querySelectorAll('.step-content');
+  const inputs = steps[currentStep].querySelectorAll('input, select, textarea');
+  for(const input of inputs){
+    if(!input.checkValidity()){
+      input.reportValidity();
+      return;
+    }
+  }
+  if(currentStep < steps.length -1){
+    currentStep++;
+    showStep(currentStep);
+  }
+}
+
+function prevStep() {
+  if(currentStep > 0){
+    currentStep--;
+    showStep(currentStep);
+  }
+}
+
+function finalizar(){
+  const messageContainer = document.getElementById('messageContainer');
+  messageContainer.style.display = "block";
+  messageContainer.innerHTML = `<p>✅ ¡Registro realizado correctamente!<br><small>(Simulación: aún no se ha guardado en la base de datos)</small></p>`;
+  document.getElementById('buttonsContainer').style.display = 'none';
+
+
+  setTimeout(()=>{
+    document.getElementById('formularioSteps').style.display = 'none';
+    document.getElementById('portadaPrincipal').style.display = 'block';
+    currentStep = 0;
+    showStep(currentStep);
+    document.getElementById('multiStepForm').reset();
+    document.getElementById('btnFinalizar').disabled = true;
+    document.getElementById('messageContainer').style.display = "none";
+    document.getElementById('buttonsContainer').style.display = 'block';
+  }, 4000);
+}
+</script>
+
+</body>
+</html>

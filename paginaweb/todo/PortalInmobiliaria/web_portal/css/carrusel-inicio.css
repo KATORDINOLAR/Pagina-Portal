@@ -1,0 +1,62 @@
+.hero {
+    height:800px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    padding: 0 10px; /* Reduced padding */
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center center;
+    animation: backgroundSlideshow 15s infinite;
+}
+
+@keyframes backgroundSlideshow {
+    0% {
+        background-image: url('../imagenes/p.1.png');
+    }
+    33% {
+        background-image: url('../imagenes/tarea.png');
+    }
+    66% {
+        background-image: url('../imagenes/unidADES.png');
+    }
+    100% {
+        background-image: url('../imagenes/Portico.png');
+    }
+}
+
+.hero h1 {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 3.5em;
+    margin-bottom: 0.5em;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #0095ab;
+    -webkit-text-stroke: 2px white;
+    text-shadow:
+       -2px -2px 0 white,
+        2px -2px 0 white,
+       -2px  2px 0 white,
+        2px  2px 0 white;
+}
+
+.btn-primary {
+    background-color: #0095ab;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0, 149, 171, 0.5);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #007a8a;
+    box-shadow: 0 6px 15px rgba(0, 122, 138, 0.7);
+}
